@@ -113,6 +113,10 @@
       "heading" : "Non-Uniform Instructions"
     },
     {
+      "tag"     : "Cooperative Vector",
+      "heading" : "Cooperative Vector Instructions"
+    },
+    {
       "tag"     : "Tensor",
       "heading" : "Tensor Instructions"
     },
@@ -7695,6 +7699,20 @@
       "version" : "None"
     },
     {
+      "opname" : "OpTypeCooperativeVectorMatrixEXT",
+      "class"  : "Type-Declaration",
+      "opcode" : 5387,
+      "operands" : [
+        { "kind" : "IdResult" },
+        { "kind" : "IdRef", "name" : "Component Type" },
+        { "kind" : "IdRef", "name" : "Rows" },
+        { "kind" : "IdRef", "name" : "Columns" },
+        { "kind" : "IdRef", "name" : "Use" }
+      ],
+      "capabilities" : [ "CooperativeVectorEXT", "CooperativeVectorTrainingEXT" ],
+      "version" : "None"
+    },
+    {
       "opname" : "OpCooperativeMatrixTransposeNV",
       "class"  : "Conversion",
       "opcode" : 5390,
@@ -8010,6 +8028,78 @@
         ],
         "capabilities" : [ "RayTracingLinearSweptSpheresGeometryNV" ],
         "version" : "None"
+    },
+    {
+      "opname" : "OpCooperativeVectorMatrixLoadEXT",
+      "class"  : "Cooperative Vector",
+      "opcode" : 5450,
+      "operands" : [
+        { "kind" : "IdResultType" },
+        { "kind" : "IdResult" },
+        { "kind" : "IdRef", "name" : "Pointer" },
+        { "kind" : "IdRef", "name" : "Memory Layout" },
+        { "kind" : "IdRef", "name" : "Transpose" },
+        { "kind" : "IdRef", "name" : "Matrix Stride" }
+      ],
+      "capabilities" : [ "CooperativeVectorEXT" ],
+      "version" : "None"
+    },
+    {
+      "opname" : "OpCooperativeVectorMatrixMulEXT",
+      "class"  : "Cooperative Vector",
+      "opcode" : 5451,
+      "operands" : [
+        { "kind" : "IdResultType" },
+        { "kind" : "IdResult" },
+        { "kind" : "IdRef", "name" : "Matrix" },
+        { "kind" : "IdRef", "name" : "Input" },
+        { "kind" : "IdRef", "name" : "Input Interpretation" },
+        { "kind" : "CooperativeMatrixOperands", "name" : "Cooperative Matrix Operands", "quantifier" : "?" }
+      ],
+      "capabilities" : [ "CooperativeVectorEXT" ],
+      "version" : "None"
+    },
+    {
+      "opname" : "OpCooperativeVectorMatrixMulAddEXT",
+      "class"  : "Cooperative Vector",
+      "opcode" : 5452,
+      "operands" : [
+        { "kind" : "IdResultType" },
+        { "kind" : "IdResult" },
+        { "kind" : "IdRef", "name" : "Matrix" },
+        { "kind" : "IdRef", "name" : "Input" },
+        { "kind" : "IdRef", "name" : "Input Interpretation" },
+        { "kind" : "IdRef", "name" : "Bias" },
+        { "kind" : "CooperativeMatrixOperands", "name" : "Cooperative Matrix Operands", "quantifier" : "?" }
+      ],
+      "capabilities" : [ "CooperativeVectorEXT" ],
+      "version" : "None"
+    },
+    {
+      "opname" : "OpCooperativeVectorOuterProductEXT",
+      "class"  : "Cooperative Vector",
+      "opcode" : 5453,
+      "operands" : [
+        { "kind" : "IdResultType" },
+        { "kind" : "IdResult" },
+        { "kind" : "IdRef", "name" : "A" },
+        { "kind" : "IdRef", "name" : "B" }
+      ],
+      "capabilities" : [ "CooperativeVectorTrainingEXT" ],
+      "version" : "None"
+    },
+    {
+      "opname" : "OpCooperativeVectorMatrixAccumulateEXT",
+      "class"  : "Cooperative Vector",
+      "opcode" : 5454,
+      "operands" : [
+        { "kind" : "IdRef", "name" : "Pointer" },
+        { "kind" : "IdRef", "name" : "Accumulator" },
+        { "kind" : "IdRef", "name" : "Memory Layout" },
+        { "kind" : "IdRef", "name" : "Matrix Stride", "quantifier" : "?" }
+      ],
+      "capabilities" : [ "CooperativeVectorTrainingEXT" ],
+      "version" : "None"
     },
     {
       "opname" : "OpSubgroupShuffleINTEL",
@@ -18795,6 +18885,19 @@
           "version" : "None"
         },
         {
+          "enumerant" : "CooperativeVectorEXT",
+          "value" : 5454,
+          "extensions" : [ "SPV_EXT_cooperative_vector" ],
+          "version" : "None"
+        },
+        {
+          "enumerant" : "CooperativeVectorTrainingEXT",
+          "value" : 5455,
+          "capabilities" : [ "CooperativeVectorEXT" ],
+          "extensions" : [ "SPV_EXT_cooperative_vector" ],
+          "version" : "None"
+        },
+        {
           "enumerant" : "SubgroupShuffleINTEL",
           "value" : 5568,
           "extensions" : [ "SPV_INTEL_subgroups" ],
@@ -20005,22 +20108,26 @@
       "kind" : "CooperativeVectorMatrixLayout",
       "enumerants" : [
         {
-          "enumerant" : "RowMajorNV",
+          "enumerant" : "RowMajorEXT",
+          "aliases" : [ "RowMajorNV" ],
           "value" : 0,
           "version" : "None"
         },
         {
-          "enumerant" : "ColumnMajorNV",
+          "enumerant" : "ColumnMajorEXT",
+          "aliases" : [ "ColumnMajorNV" ],
           "value" : 1,
           "version" : "None"
         },
         {
-          "enumerant" : "InferencingOptimalNV",
+          "enumerant" : "InferencingOptimalEXT",
+          "aliases" : [ "InferencingOptimalNV" ],
           "value" : 2,
           "version" : "None"
         },
         {
-          "enumerant" : "TrainingOptimalNV",
+          "enumerant" : "TrainingOptimalEXT",
+          "aliases" : [ "TrainingOptimalNV" ],
           "value" : 3,
           "version" : "None"
         }
@@ -20031,77 +20138,92 @@
       "kind" : "ComponentType",
       "enumerants" : [
         {
-          "enumerant" : "Float16NV",
+          "enumerant" : "Float16EXT",
+          "aliases" : [ "Float16NV" ],
           "value" : 0,
           "version" : "None"
         },
         {
-          "enumerant" : "Float32NV",
+          "enumerant" : "Float32EXT",
+          "aliases" : [ "Float32NV" ],
           "value" : 1,
           "version" : "None"
         },
         {
-          "enumerant" : "Float64NV",
+          "enumerant" : "Float64EXT",
+          "aliases" : [ "Float64NV" ],
           "value" : 2,
           "version" : "None"
         },
         {
-          "enumerant" : "SignedInt8NV",
+          "enumerant" : "SignedInt8EXT",
+          "aliases" : [ "SignedInt8NV" ],
           "value" : 3,
           "version" : "None"
         },
         {
-          "enumerant" : "SignedInt16NV",
+          "enumerant" : "SignedInt16EXT",
+          "aliases" : [ "SignedInt16NV" ],
           "value" : 4,
           "version" : "None"
         },
         {
-          "enumerant" : "SignedInt32NV",
+          "enumerant" : "SignedInt32EXT",
+          "aliases" : [ "SignedInt32NV" ],
           "value" : 5,
           "version" : "None"
         },
         {
-          "enumerant" : "SignedInt64NV",
+          "enumerant" : "SignedInt64EXT",
+          "aliases" : [ "SignedInt64NV" ],
           "value" : 6,
           "version" : "None"
         },
         {
-          "enumerant" : "UnsignedInt8NV",
+          "enumerant" : "UnsignedInt8EXT",
+          "aliases" : [ "UnsignedInt8NV" ],
           "value" : 7,
           "version" : "None"
         },
         {
-          "enumerant" : "UnsignedInt16NV",
+          "enumerant" : "UnsignedInt16EXT",
+          "aliases" : [ "UnsignedInt16NV" ],
           "value" : 8,
           "version" : "None"
         },
         {
-          "enumerant" : "UnsignedInt32NV",
+          "enumerant" : "UnsignedInt32EXT",
+          "aliases" : [ "UnsignedInt32NV" ],
           "value" : 9,
           "version" : "None"
         },
         {
-          "enumerant" : "UnsignedInt64NV",
+          "enumerant" : "UnsignedInt64EXT",
+          "aliases" : [ "UnsignedInt64NV" ],
           "value" : 10,
           "version" : "None"
         },
         {
-          "enumerant" : "SignedInt8PackedNV",
+          "enumerant" : "SignedInt8PackedEXT",
+          "aliases" : [ "SignedInt8PackedNV" ],
           "value" : 1000491000,
           "version" : "None"
         },
         {
-          "enumerant" : "UnsignedInt8PackedNV",
+          "enumerant" : "UnsignedInt8PackedEXT",
+          "aliases" : [ "UnsignedInt8PackedNV" ],
           "value" : 1000491001,
           "version" : "None"
         },
         {
-          "enumerant" : "FloatE4M3NV",
+          "enumerant" : "FloatE4M3EXT",
+          "aliases" : [ "FloatE4M3NV" ],
           "value" : 1000491002,
           "version" : "None"
         },
         {
-          "enumerant" : "FloatE5M2NV",
+          "enumerant" : "FloatE5M2EXT",
+          "aliases" : [ "FloatE5M2NV" ],
           "value" : 1000491003,
           "version" : "None"
         }

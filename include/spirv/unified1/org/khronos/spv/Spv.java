@@ -1564,6 +1564,8 @@ public class Spv {
         CooperativeMatrixGetCoordinateEXT(5438),
         TensorAddressingNV(5439),
         CooperativeMatrixDecodeVectorNV(5447),
+        CooperativeVectorEXT(5454),
+        CooperativeVectorTrainingEXT(5455),
         SubgroupShuffleINTEL(5568),
         SubgroupBufferBlockIOINTEL(5569),
         SubgroupImageBlockIOINTEL(5570),
@@ -2210,9 +2212,13 @@ public class Spv {
     }
 
     public enum CooperativeVectorMatrixLayout {
+        RowMajorEXT(0),
         RowMajorNV(0),
+        ColumnMajorEXT(1),
         ColumnMajorNV(1),
+        InferencingOptimalEXT(2),
         InferencingOptimalNV(2),
+        TrainingOptimalEXT(3),
         TrainingOptimalNV(3),
         Max(0x7fffffff);
 
@@ -2224,20 +2230,35 @@ public class Spv {
     }
 
     public enum ComponentType {
+        Float16EXT(0),
         Float16NV(0),
+        Float32EXT(1),
         Float32NV(1),
+        Float64EXT(2),
         Float64NV(2),
+        SignedInt8EXT(3),
         SignedInt8NV(3),
+        SignedInt16EXT(4),
         SignedInt16NV(4),
+        SignedInt32EXT(5),
         SignedInt32NV(5),
+        SignedInt64EXT(6),
         SignedInt64NV(6),
+        UnsignedInt8EXT(7),
         UnsignedInt8NV(7),
+        UnsignedInt16EXT(8),
         UnsignedInt16NV(8),
+        UnsignedInt32EXT(9),
         UnsignedInt32NV(9),
+        UnsignedInt64EXT(10),
         UnsignedInt64NV(10),
+        SignedInt8PackedEXT(1000491000),
         SignedInt8PackedNV(1000491000),
+        UnsignedInt8PackedEXT(1000491001),
         UnsignedInt8PackedNV(1000491001),
+        FloatE4M3EXT(1000491002),
         FloatE4M3NV(1000491002),
+        FloatE5M2EXT(1000491003),
         FloatE5M2NV(1000491003),
         Max(0x7fffffff);
 
@@ -2873,6 +2894,7 @@ public class Spv {
         OpIsHelperInvocationEXT(5381),
         OpTensorViewSetClipNV(5382),
         OpTensorLayoutSetBlockSizeNV(5384),
+        OpTypeCooperativeVectorMatrixEXT(5387),
         OpCooperativeMatrixTransposeNV(5390),
         OpConvertUToImageNV(5391),
         OpConvertUToSamplerNV(5392),
@@ -2895,6 +2917,11 @@ public class Spv {
         OpHitObjectIsLSSHitNV(5437),
         OpRayQueryIsSphereHitNV(5438),
         OpRayQueryIsLSSHitNV(5439),
+        OpCooperativeVectorMatrixLoadEXT(5450),
+        OpCooperativeVectorMatrixMulEXT(5451),
+        OpCooperativeVectorMatrixMulAddEXT(5452),
+        OpCooperativeVectorOuterProductEXT(5453),
+        OpCooperativeVectorMatrixAccumulateEXT(5454),
         OpSubgroupShuffleINTEL(5571),
         OpSubgroupShuffleDownINTEL(5572),
         OpSubgroupShuffleUpINTEL(5573),
