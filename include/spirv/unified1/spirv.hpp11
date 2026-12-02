@@ -199,6 +199,7 @@ enum class ExecutionMode : unsigned {
     ShadingRateInterlockOrderedEXT = 5370,
     ShadingRateInterlockUnorderedEXT = 5371,
     Shader64BitIndexingEXT = 5427,
+    EarlyAndLateFragmentTestsEXT = 5452,
     SharedLocalMemorySizeINTEL = 5618,
     RoundingModeRTPINTEL = 5620,
     RoundingModeRTNINTEL = 5621,
@@ -1349,6 +1350,7 @@ enum class Capability : unsigned {
     CooperativeMatrixGetCoordinateEXT = 5438,
     TensorAddressingNV = 5439,
     CooperativeMatrixDecodeVectorNV = 5447,
+    ShaderEarlyAndLateFragmentTestsEXT = 5453,
     CooperativeVectorEXT = 5454,
     CooperativeVectorTrainingEXT = 5455,
     SubgroupShuffleINTEL = 5568,
@@ -3873,6 +3875,7 @@ inline const char* ExecutionModeToString(ExecutionMode value) {
     case ExecutionMode::ShadingRateInterlockOrderedEXT: return "ShadingRateInterlockOrderedEXT";
     case ExecutionMode::ShadingRateInterlockUnorderedEXT: return "ShadingRateInterlockUnorderedEXT";
     case ExecutionMode::Shader64BitIndexingEXT: return "Shader64BitIndexingEXT";
+    case ExecutionMode::EarlyAndLateFragmentTestsEXT: return "EarlyAndLateFragmentTestsEXT";
     case ExecutionMode::SharedLocalMemorySizeINTEL: return "SharedLocalMemorySizeINTEL";
     case ExecutionMode::RoundingModeRTPINTEL: return "RoundingModeRTPINTEL";
     case ExecutionMode::RoundingModeRTNINTEL: return "RoundingModeRTNINTEL";
@@ -4687,6 +4690,7 @@ inline const char* CapabilityToString(Capability value) {
     case Capability::CooperativeMatrixGetCoordinateEXT: return "CooperativeMatrixGetCoordinateEXT";
     case Capability::TensorAddressingNV: return "TensorAddressingNV";
     case Capability::CooperativeMatrixDecodeVectorNV: return "CooperativeMatrixDecodeVectorNV";
+    case Capability::ShaderEarlyAndLateFragmentTestsEXT: return "ShaderEarlyAndLateFragmentTestsEXT";
     case Capability::CooperativeVectorEXT: return "CooperativeVectorEXT";
     case Capability::CooperativeVectorTrainingEXT: return "CooperativeVectorTrainingEXT";
     case Capability::SubgroupShuffleINTEL: return "SubgroupShuffleINTEL";
