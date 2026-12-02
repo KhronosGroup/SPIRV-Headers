@@ -1353,6 +1353,8 @@ typedef enum SpvCapability_ {
     SpvCapabilityCooperativeMatrixGetCoordinateEXT = 5438,
     SpvCapabilityTensorAddressingNV = 5439,
     SpvCapabilityCooperativeMatrixDecodeVectorNV = 5447,
+    SpvCapabilityCooperativeVectorEXT = 5454,
+    SpvCapabilityCooperativeVectorTrainingEXT = 5455,
     SpvCapabilitySubgroupShuffleINTEL = 5568,
     SpvCapabilitySubgroupBufferBlockIOINTEL = 5569,
     SpvCapabilitySubgroupImageBlockIOINTEL = 5570,
@@ -1795,28 +1797,47 @@ typedef enum SpvFPEncoding_ {
 } SpvFPEncoding;
 
 typedef enum SpvCooperativeVectorMatrixLayout_ {
+    SpvCooperativeVectorMatrixLayoutRowMajorEXT = 0,
     SpvCooperativeVectorMatrixLayoutRowMajorNV = 0,
+    SpvCooperativeVectorMatrixLayoutColumnMajorEXT = 1,
     SpvCooperativeVectorMatrixLayoutColumnMajorNV = 1,
+    SpvCooperativeVectorMatrixLayoutInferencingOptimalEXT = 2,
     SpvCooperativeVectorMatrixLayoutInferencingOptimalNV = 2,
+    SpvCooperativeVectorMatrixLayoutTrainingOptimalEXT = 3,
     SpvCooperativeVectorMatrixLayoutTrainingOptimalNV = 3,
     SpvCooperativeVectorMatrixLayoutMax = 0x7fffffff,
 } SpvCooperativeVectorMatrixLayout;
 
 typedef enum SpvComponentType_ {
+    SpvComponentTypeFloat16EXT = 0,
     SpvComponentTypeFloat16NV = 0,
+    SpvComponentTypeFloat32EXT = 1,
     SpvComponentTypeFloat32NV = 1,
+    SpvComponentTypeFloat64EXT = 2,
     SpvComponentTypeFloat64NV = 2,
+    SpvComponentTypeSignedInt8EXT = 3,
     SpvComponentTypeSignedInt8NV = 3,
+    SpvComponentTypeSignedInt16EXT = 4,
     SpvComponentTypeSignedInt16NV = 4,
+    SpvComponentTypeSignedInt32EXT = 5,
     SpvComponentTypeSignedInt32NV = 5,
+    SpvComponentTypeSignedInt64EXT = 6,
     SpvComponentTypeSignedInt64NV = 6,
+    SpvComponentTypeUnsignedInt8EXT = 7,
     SpvComponentTypeUnsignedInt8NV = 7,
+    SpvComponentTypeUnsignedInt16EXT = 8,
     SpvComponentTypeUnsignedInt16NV = 8,
+    SpvComponentTypeUnsignedInt32EXT = 9,
     SpvComponentTypeUnsignedInt32NV = 9,
+    SpvComponentTypeUnsignedInt64EXT = 10,
     SpvComponentTypeUnsignedInt64NV = 10,
+    SpvComponentTypeSignedInt8PackedEXT = 1000491000,
     SpvComponentTypeSignedInt8PackedNV = 1000491000,
+    SpvComponentTypeUnsignedInt8PackedEXT = 1000491001,
     SpvComponentTypeUnsignedInt8PackedNV = 1000491001,
+    SpvComponentTypeFloatE4M3EXT = 1000491002,
     SpvComponentTypeFloatE4M3NV = 1000491002,
+    SpvComponentTypeFloatE5M2EXT = 1000491003,
     SpvComponentTypeFloatE5M2NV = 1000491003,
     SpvComponentTypeMax = 0x7fffffff,
 } SpvComponentType;
@@ -2434,6 +2455,7 @@ typedef enum SpvOp_ {
     SpvOpIsHelperInvocationEXT = 5381,
     SpvOpTensorViewSetClipNV = 5382,
     SpvOpTensorLayoutSetBlockSizeNV = 5384,
+    SpvOpTypeCooperativeVectorMatrixEXT = 5387,
     SpvOpCooperativeMatrixTransposeNV = 5390,
     SpvOpConvertUToImageNV = 5391,
     SpvOpConvertUToSamplerNV = 5392,
@@ -2456,6 +2478,11 @@ typedef enum SpvOp_ {
     SpvOpHitObjectIsLSSHitNV = 5437,
     SpvOpRayQueryIsSphereHitNV = 5438,
     SpvOpRayQueryIsLSSHitNV = 5439,
+    SpvOpCooperativeVectorMatrixLoadEXT = 5450,
+    SpvOpCooperativeVectorMatrixMulEXT = 5451,
+    SpvOpCooperativeVectorMatrixMulAddEXT = 5452,
+    SpvOpCooperativeVectorOuterProductEXT = 5453,
+    SpvOpCooperativeVectorMatrixAccumulateEXT = 5454,
     SpvOpSubgroupShuffleINTEL = 5571,
     SpvOpSubgroupShuffleDownINTEL = 5572,
     SpvOpSubgroupShuffleUpINTEL = 5573,
@@ -3381,6 +3408,7 @@ inline void SpvHasResultAndType(SpvOp opcode, bool *hasResult, bool *hasResultTy
     case SpvOpIsHelperInvocationEXT: *hasResult = true; *hasResultType = true; break;
     case SpvOpTensorViewSetClipNV: *hasResult = true; *hasResultType = true; break;
     case SpvOpTensorLayoutSetBlockSizeNV: *hasResult = true; *hasResultType = true; break;
+    case SpvOpTypeCooperativeVectorMatrixEXT: *hasResult = true; *hasResultType = false; break;
     case SpvOpCooperativeMatrixTransposeNV: *hasResult = true; *hasResultType = true; break;
     case SpvOpConvertUToImageNV: *hasResult = true; *hasResultType = true; break;
     case SpvOpConvertUToSamplerNV: *hasResult = true; *hasResultType = true; break;
@@ -3403,6 +3431,11 @@ inline void SpvHasResultAndType(SpvOp opcode, bool *hasResult, bool *hasResultTy
     case SpvOpHitObjectIsLSSHitNV: *hasResult = true; *hasResultType = true; break;
     case SpvOpRayQueryIsSphereHitNV: *hasResult = true; *hasResultType = true; break;
     case SpvOpRayQueryIsLSSHitNV: *hasResult = true; *hasResultType = true; break;
+    case SpvOpCooperativeVectorMatrixLoadEXT: *hasResult = true; *hasResultType = true; break;
+    case SpvOpCooperativeVectorMatrixMulEXT: *hasResult = true; *hasResultType = true; break;
+    case SpvOpCooperativeVectorMatrixMulAddEXT: *hasResult = true; *hasResultType = true; break;
+    case SpvOpCooperativeVectorOuterProductEXT: *hasResult = true; *hasResultType = true; break;
+    case SpvOpCooperativeVectorMatrixAccumulateEXT: *hasResult = false; *hasResultType = false; break;
     case SpvOpSubgroupShuffleINTEL: *hasResult = true; *hasResultType = true; break;
     case SpvOpSubgroupShuffleDownINTEL: *hasResult = true; *hasResultType = true; break;
     case SpvOpSubgroupShuffleUpINTEL: *hasResult = true; *hasResultType = true; break;
@@ -4658,6 +4691,8 @@ inline const char* SpvCapabilityToString(SpvCapability value) {
     case SpvCapabilityCooperativeMatrixGetCoordinateEXT: return "CooperativeMatrixGetCoordinateEXT";
     case SpvCapabilityTensorAddressingNV: return "TensorAddressingNV";
     case SpvCapabilityCooperativeMatrixDecodeVectorNV: return "CooperativeMatrixDecodeVectorNV";
+    case SpvCapabilityCooperativeVectorEXT: return "CooperativeVectorEXT";
+    case SpvCapabilityCooperativeVectorTrainingEXT: return "CooperativeVectorTrainingEXT";
     case SpvCapabilitySubgroupShuffleINTEL: return "SubgroupShuffleINTEL";
     case SpvCapabilitySubgroupBufferBlockIOINTEL: return "SubgroupBufferBlockIOINTEL";
     case SpvCapabilitySubgroupImageBlockIOINTEL: return "SubgroupImageBlockIOINTEL";
@@ -4933,31 +4968,31 @@ inline const char* SpvFPEncodingToString(SpvFPEncoding value) {
 
 inline const char* SpvCooperativeVectorMatrixLayoutToString(SpvCooperativeVectorMatrixLayout value) {
     switch (value) {
-    case SpvCooperativeVectorMatrixLayoutRowMajorNV: return "RowMajorNV";
-    case SpvCooperativeVectorMatrixLayoutColumnMajorNV: return "ColumnMajorNV";
-    case SpvCooperativeVectorMatrixLayoutInferencingOptimalNV: return "InferencingOptimalNV";
-    case SpvCooperativeVectorMatrixLayoutTrainingOptimalNV: return "TrainingOptimalNV";
+    case SpvCooperativeVectorMatrixLayoutRowMajorEXT: return "RowMajorEXT";
+    case SpvCooperativeVectorMatrixLayoutColumnMajorEXT: return "ColumnMajorEXT";
+    case SpvCooperativeVectorMatrixLayoutInferencingOptimalEXT: return "InferencingOptimalEXT";
+    case SpvCooperativeVectorMatrixLayoutTrainingOptimalEXT: return "TrainingOptimalEXT";
     default: return "Unknown";
     }
 }
 
 inline const char* SpvComponentTypeToString(SpvComponentType value) {
     switch (value) {
-    case SpvComponentTypeFloat16NV: return "Float16NV";
-    case SpvComponentTypeFloat32NV: return "Float32NV";
-    case SpvComponentTypeFloat64NV: return "Float64NV";
-    case SpvComponentTypeSignedInt8NV: return "SignedInt8NV";
-    case SpvComponentTypeSignedInt16NV: return "SignedInt16NV";
-    case SpvComponentTypeSignedInt32NV: return "SignedInt32NV";
-    case SpvComponentTypeSignedInt64NV: return "SignedInt64NV";
-    case SpvComponentTypeUnsignedInt8NV: return "UnsignedInt8NV";
-    case SpvComponentTypeUnsignedInt16NV: return "UnsignedInt16NV";
-    case SpvComponentTypeUnsignedInt32NV: return "UnsignedInt32NV";
-    case SpvComponentTypeUnsignedInt64NV: return "UnsignedInt64NV";
-    case SpvComponentTypeSignedInt8PackedNV: return "SignedInt8PackedNV";
-    case SpvComponentTypeUnsignedInt8PackedNV: return "UnsignedInt8PackedNV";
-    case SpvComponentTypeFloatE4M3NV: return "FloatE4M3NV";
-    case SpvComponentTypeFloatE5M2NV: return "FloatE5M2NV";
+    case SpvComponentTypeFloat16EXT: return "Float16EXT";
+    case SpvComponentTypeFloat32EXT: return "Float32EXT";
+    case SpvComponentTypeFloat64EXT: return "Float64EXT";
+    case SpvComponentTypeSignedInt8EXT: return "SignedInt8EXT";
+    case SpvComponentTypeSignedInt16EXT: return "SignedInt16EXT";
+    case SpvComponentTypeSignedInt32EXT: return "SignedInt32EXT";
+    case SpvComponentTypeSignedInt64EXT: return "SignedInt64EXT";
+    case SpvComponentTypeUnsignedInt8EXT: return "UnsignedInt8EXT";
+    case SpvComponentTypeUnsignedInt16EXT: return "UnsignedInt16EXT";
+    case SpvComponentTypeUnsignedInt32EXT: return "UnsignedInt32EXT";
+    case SpvComponentTypeUnsignedInt64EXT: return "UnsignedInt64EXT";
+    case SpvComponentTypeSignedInt8PackedEXT: return "SignedInt8PackedEXT";
+    case SpvComponentTypeUnsignedInt8PackedEXT: return "UnsignedInt8PackedEXT";
+    case SpvComponentTypeFloatE4M3EXT: return "FloatE4M3EXT";
+    case SpvComponentTypeFloatE5M2EXT: return "FloatE5M2EXT";
     default: return "Unknown";
     }
 }
@@ -5565,6 +5600,7 @@ inline const char* SpvOpToString(SpvOp value) {
     case SpvOpIsHelperInvocationEXT: return "OpIsHelperInvocationEXT";
     case SpvOpTensorViewSetClipNV: return "OpTensorViewSetClipNV";
     case SpvOpTensorLayoutSetBlockSizeNV: return "OpTensorLayoutSetBlockSizeNV";
+    case SpvOpTypeCooperativeVectorMatrixEXT: return "OpTypeCooperativeVectorMatrixEXT";
     case SpvOpCooperativeMatrixTransposeNV: return "OpCooperativeMatrixTransposeNV";
     case SpvOpConvertUToImageNV: return "OpConvertUToImageNV";
     case SpvOpConvertUToSamplerNV: return "OpConvertUToSamplerNV";
@@ -5587,6 +5623,11 @@ inline const char* SpvOpToString(SpvOp value) {
     case SpvOpHitObjectIsLSSHitNV: return "OpHitObjectIsLSSHitNV";
     case SpvOpRayQueryIsSphereHitNV: return "OpRayQueryIsSphereHitNV";
     case SpvOpRayQueryIsLSSHitNV: return "OpRayQueryIsLSSHitNV";
+    case SpvOpCooperativeVectorMatrixLoadEXT: return "OpCooperativeVectorMatrixLoadEXT";
+    case SpvOpCooperativeVectorMatrixMulEXT: return "OpCooperativeVectorMatrixMulEXT";
+    case SpvOpCooperativeVectorMatrixMulAddEXT: return "OpCooperativeVectorMatrixMulAddEXT";
+    case SpvOpCooperativeVectorOuterProductEXT: return "OpCooperativeVectorOuterProductEXT";
+    case SpvOpCooperativeVectorMatrixAccumulateEXT: return "OpCooperativeVectorMatrixAccumulateEXT";
     case SpvOpSubgroupShuffleINTEL: return "OpSubgroupShuffleINTEL";
     case SpvOpSubgroupShuffleDownINTEL: return "OpSubgroupShuffleDownINTEL";
     case SpvOpSubgroupShuffleUpINTEL: return "OpSubgroupShuffleUpINTEL";
