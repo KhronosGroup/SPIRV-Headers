@@ -203,6 +203,7 @@ typedef enum SpvExecutionMode_ {
     SpvExecutionModeShadingRateInterlockOrderedEXT = 5370,
     SpvExecutionModeShadingRateInterlockUnorderedEXT = 5371,
     SpvExecutionModeShader64BitIndexingEXT = 5427,
+    SpvExecutionModeEarlyAndLateFragmentTestsEXT = 5452,
     SpvExecutionModeSharedLocalMemorySizeINTEL = 5618,
     SpvExecutionModeRoundingModeRTPINTEL = 5620,
     SpvExecutionModeRoundingModeRTNINTEL = 5621,
@@ -1353,6 +1354,7 @@ typedef enum SpvCapability_ {
     SpvCapabilityCooperativeMatrixGetCoordinateEXT = 5438,
     SpvCapabilityTensorAddressingNV = 5439,
     SpvCapabilityCooperativeMatrixDecodeVectorNV = 5447,
+    SpvCapabilityShaderEarlyAndLateFragmentTestsEXT = 5453,
     SpvCapabilityCooperativeVectorEXT = 5454,
     SpvCapabilityCooperativeVectorTrainingEXT = 5455,
     SpvCapabilitySubgroupShuffleINTEL = 5568,
@@ -3877,6 +3879,7 @@ inline const char* SpvExecutionModeToString(SpvExecutionMode value) {
     case SpvExecutionModeShadingRateInterlockOrderedEXT: return "ShadingRateInterlockOrderedEXT";
     case SpvExecutionModeShadingRateInterlockUnorderedEXT: return "ShadingRateInterlockUnorderedEXT";
     case SpvExecutionModeShader64BitIndexingEXT: return "Shader64BitIndexingEXT";
+    case SpvExecutionModeEarlyAndLateFragmentTestsEXT: return "EarlyAndLateFragmentTestsEXT";
     case SpvExecutionModeSharedLocalMemorySizeINTEL: return "SharedLocalMemorySizeINTEL";
     case SpvExecutionModeRoundingModeRTPINTEL: return "RoundingModeRTPINTEL";
     case SpvExecutionModeRoundingModeRTNINTEL: return "RoundingModeRTNINTEL";
@@ -4691,6 +4694,7 @@ inline const char* SpvCapabilityToString(SpvCapability value) {
     case SpvCapabilityCooperativeMatrixGetCoordinateEXT: return "CooperativeMatrixGetCoordinateEXT";
     case SpvCapabilityTensorAddressingNV: return "TensorAddressingNV";
     case SpvCapabilityCooperativeMatrixDecodeVectorNV: return "CooperativeMatrixDecodeVectorNV";
+    case SpvCapabilityShaderEarlyAndLateFragmentTestsEXT: return "ShaderEarlyAndLateFragmentTestsEXT";
     case SpvCapabilityCooperativeVectorEXT: return "CooperativeVectorEXT";
     case SpvCapabilityCooperativeVectorTrainingEXT: return "CooperativeVectorTrainingEXT";
     case SpvCapabilitySubgroupShuffleINTEL: return "SubgroupShuffleINTEL";

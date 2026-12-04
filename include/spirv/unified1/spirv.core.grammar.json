@@ -13860,6 +13860,12 @@
           "version" : "None"
         },
         {
+          "enumerant" : "EarlyAndLateFragmentTestsEXT",
+          "value" : 5452,
+          "capabilities" : [ "ShaderEarlyAndLateFragmentTestsEXT" ],
+          "version" : "None"
+        },
+        {
           "enumerant" : "SharedLocalMemorySizeINTEL",
           "value" : 5618,
           "parameters" : [
@@ -18882,6 +18888,13 @@
           "value" : 5447,
           "capabilities" : [ "CooperativeMatrixBlockLoadsNV" ],
           "extensions" : [ "SPV_NV_cooperative_matrix_decode_vector" ],
+          "version" : "None"
+        },
+        {
+          "enumerant" : "ShaderEarlyAndLateFragmentTestsEXT",
+          "value" : 5453,
+          "capabilities" : [ "Shader" ],
+          "extensions" : [ "SPV_EXT_shader_early_and_late_fragment_tests" ],
           "version" : "None"
         },
         {

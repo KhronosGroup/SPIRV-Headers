@@ -199,6 +199,7 @@ enum ExecutionMode {
     ExecutionModeShadingRateInterlockOrderedEXT = 5370,
     ExecutionModeShadingRateInterlockUnorderedEXT = 5371,
     ExecutionModeShader64BitIndexingEXT = 5427,
+    ExecutionModeEarlyAndLateFragmentTestsEXT = 5452,
     ExecutionModeSharedLocalMemorySizeINTEL = 5618,
     ExecutionModeRoundingModeRTPINTEL = 5620,
     ExecutionModeRoundingModeRTNINTEL = 5621,
@@ -1349,6 +1350,7 @@ enum Capability {
     CapabilityCooperativeMatrixGetCoordinateEXT = 5438,
     CapabilityTensorAddressingNV = 5439,
     CapabilityCooperativeMatrixDecodeVectorNV = 5447,
+    CapabilityShaderEarlyAndLateFragmentTestsEXT = 5453,
     CapabilityCooperativeVectorEXT = 5454,
     CapabilityCooperativeVectorTrainingEXT = 5455,
     CapabilitySubgroupShuffleINTEL = 5568,
@@ -3873,6 +3875,7 @@ inline const char* ExecutionModeToString(ExecutionMode value) {
     case ExecutionModeShadingRateInterlockOrderedEXT: return "ShadingRateInterlockOrderedEXT";
     case ExecutionModeShadingRateInterlockUnorderedEXT: return "ShadingRateInterlockUnorderedEXT";
     case ExecutionModeShader64BitIndexingEXT: return "Shader64BitIndexingEXT";
+    case ExecutionModeEarlyAndLateFragmentTestsEXT: return "EarlyAndLateFragmentTestsEXT";
     case ExecutionModeSharedLocalMemorySizeINTEL: return "SharedLocalMemorySizeINTEL";
     case ExecutionModeRoundingModeRTPINTEL: return "RoundingModeRTPINTEL";
     case ExecutionModeRoundingModeRTNINTEL: return "RoundingModeRTNINTEL";
@@ -4687,6 +4690,7 @@ inline const char* CapabilityToString(Capability value) {
     case CapabilityCooperativeMatrixGetCoordinateEXT: return "CooperativeMatrixGetCoordinateEXT";
     case CapabilityTensorAddressingNV: return "TensorAddressingNV";
     case CapabilityCooperativeMatrixDecodeVectorNV: return "CooperativeMatrixDecodeVectorNV";
+    case CapabilityShaderEarlyAndLateFragmentTestsEXT: return "ShaderEarlyAndLateFragmentTestsEXT";
     case CapabilityCooperativeVectorEXT: return "CooperativeVectorEXT";
     case CapabilityCooperativeVectorTrainingEXT: return "CooperativeVectorTrainingEXT";
     case CapabilitySubgroupShuffleINTEL: return "SubgroupShuffleINTEL";
