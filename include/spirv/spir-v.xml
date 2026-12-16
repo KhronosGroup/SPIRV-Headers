@@ -84,7 +84,8 @@
         <id value="49"  vendor="Icyllis Milica" tool="Arc3D Shader Compiler" comment="Contact Icyllis Milica, https://github.com/BloCamLimb/Arc3D"/>
         <id value="50"  vendor="Isochron" tool="Pred" comment="Contact Justin Ead, jebrim@isochrontechnologies.com"/>
         <id value="51"  vendor="apilatosba" tool="Apila Jai Compiler" comment="https://github.com/apilatosba/jai_to_spirv_compiler"/>
-        <unused start="52" end="0xFFFF" comment="Tool ID range reservable for future use by vendors"/>
+        <id value="52"  vendor="Memphis Yomael" tool="YotsubaShader Compiler" comment="C# as Shader Language, Contact Memphis Yomael, hello@yotsubashader.com, https://yotsubashader.com, https://github.com/KMemphis/YotsubaShader"/>
+        <unused start="53" end="0xFFFF" comment="Tool ID range reservable for future use by vendors"/>
     </ids>
 
     <!-- SECTION: SPIR-V Opcodes and Enumerants -->
