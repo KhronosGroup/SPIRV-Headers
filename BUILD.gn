@@ -6,24 +6,30 @@
 # SPECIFICATIONS AND HEADER INFORMATION ARE LOCATED AT
 #    https://www.khronos.org/registry/
 
+import("system.gni")
+
 config("spv_headers_public_config") {
-  include_dirs = [ "include" ]
+  if (!use_system_spirv_headers) {
+    include_dirs = [ "include" ]
+  }
 }
 
 source_set("spv_headers") {
-  sources = [
-    "include/spirv/1.2/GLSL.std.450.h",
-    "include/spirv/1.2/OpenCL.std.h",
-    "include/spirv/1.2/spirv.h",
-    "include/spirv/1.2/spirv.hpp",
-    "include/spirv/unified1/GLSL.std.450.h",
-    "include/spirv/unified1/NonSemanticClspvReflection.h",
-    "include/spirv/unified1/NonSemanticDebugPrintf.h",
-    "include/spirv/unified1/NonSemanticVkspReflection.h",
-    "include/spirv/unified1/OpenCL.std.h",
-    "include/spirv/unified1/spirv.h",
-    "include/spirv/unified1/spirv.hpp",
-  ]
+  if (!use_system_spirv_headers) {
+    sources = [
+      "include/spirv/1.2/GLSL.std.450.h",
+      "include/spirv/1.2/OpenCL.std.h",
+      "include/spirv/1.2/spirv.h",
+      "include/spirv/1.2/spirv.hpp",
+      "include/spirv/unified1/GLSL.std.450.h",
+      "include/spirv/unified1/NonSemanticClspvReflection.h",
+      "include/spirv/unified1/NonSemanticDebugPrintf.h",
+      "include/spirv/unified1/NonSemanticVkspReflection.h",
+      "include/spirv/unified1/OpenCL.std.h",
+      "include/spirv/unified1/spirv.h",
+      "include/spirv/unified1/spirv.hpp",
+    ]
+  }
 
   public_configs = [ ":spv_headers_public_config" ]
 }

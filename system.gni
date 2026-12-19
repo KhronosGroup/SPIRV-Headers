@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Google LLC
+# SPDX-License-Identifier: MIT
+
+# This file must contain only this declare_args() block: Chromium's
+# build/linux/unbundle replaces the whole file to flip the default.
+declare_args() {
+  # Use the SPIR-V headers installed on the system (found via the default
+  # include path) instead of the ones in this repository.
+  use_system_spirv_headers = false
+}
